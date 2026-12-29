@@ -8,7 +8,7 @@ Because I was sick [earlier this year](/posts/2022/03/18/brain-fog/), I feel lik
 
 While I’ve been working from home for the entirety of the pandemic, I’ve never actually worked on my desk setup. I’ve never even owned a desk - when I was a child, I did my homework on the kitchen table. When I was in college, I worked at school since I needed the computers for my 3d work. When I moved out of my parents’ house to be closer to work, I didn’t buy a desk since all my work was done in the office and I gamed primarily on my Nintendo Switch.
 
-![My completed desk setup](2022-07-20-desk-setup.jpg 'My completed desk setup')
+![My completed desk setup](images/2022-07-20-desk-setup.jpg 'My completed desk setup')
 
 I wanted a setup that was both aesthetically pleasing and functional. I have both a personal laptop and a work laptop, so I have to be able to switch between the two easily. I ended up purchasing the [Samsung M8 Smart Monitor](https://www.samsung.com/us/computing/monitors/smart-monitors/32-m8-4k-smart-monitor-and-streaming-tv-pink-ls32bm80punxgo/) in pink, and it’s worked out perfectly for me. I use a single USB-C cable to switch between my laptops, and use the mini-HDMI cable to connect to my Nintendo Switch for gaming.
 
@@ -20,14 +20,14 @@ I also had to make room for the best part of my desk setup - my cat Alfie. His c
 
 I’ve been eyeing custom mechanical keyboards for what feels like years, but I finally bit the bullet and built my own. I definitely did the most research I’ve ever done for a purchase. Most of the parts were purchased from [KBDfans](https://kbdfans.com).
 
-![My pastel-themed custom mechanical keyboard and Logitech Lift Mouse](2022-07-20-keyboard.jpg 'My pastel-themed custom mechanical keyboard and Logitech Lift Mouse')
+![My pastel-themed custom mechanical keyboard and Logitech Lift Mouse](images/2022-07-20-keyboard.jpg 'My pastel-themed custom mechanical keyboard and Logitech Lift Mouse')
 
-- **Case:** Frosted acrylic Tofu60 case [[link]](https://kbdfans.com/collections/tofu60/products/tofu-acrylic-frosted-60-case)
-- **PCB:** DZ64 RGB Hot-Swap PCB [[link]](https://kbdfans.com/products/dz64-rgb-hot-swap-pcb)
-- **Plate:** Polycarbonate plate [[link]](https://kbdfans.com/collections/plate/products/60-pc-material-plate?variant=21206992584762)
-- **Switches:** Lubed Gateron Ink V2 Silent Black Linear switches [[link]](https://kbdfans.com/products/gateron-ink-v2-silent-black-linear-switches)
-- **Keycaps:** POM Jelly keycaps [[link]](https://flashquark.com/product/pom-jelly-rainbow-keycaps-108-keycap-set/)
-- **Cable:** KBDFans Colorful Handmade USB-C Cable [[link]](https://kbdfans.com/products/kbdfans-handmade-custom-mechanical-keyboard-usb-c-cable-2)
+- **Case:** Frosted acrylic Tofu60 case [\[link\]](https://kbdfans.com/collections/tofu60/products/tofu-acrylic-frosted-60-case)
+- **PCB:** DZ64 RGB Hot-Swap PCB [\[link\]](https://kbdfans.com/products/dz64-rgb-hot-swap-pcb)
+- **Plate:** Polycarbonate plate [\[link\]](https://kbdfans.com/collections/plate/products/60-pc-material-plate?variant=21206992584762)
+- **Switches:** Lubed Gateron Ink V2 Silent Black Linear switches [\[link\]](https://kbdfans.com/products/gateron-ink-v2-silent-black-linear-switches)
+- **Keycaps:** POM Jelly keycaps [\[link\]](https://flashquark.com/product/pom-jelly-rainbow-keycaps-108-keycap-set/)
+- **Cable:** KBDFans Colorful Handmade USB-C Cable [\[link\]](https://kbdfans.com/products/kbdfans-handmade-custom-mechanical-keyboard-usb-c-cable-2)
 
 Putting together the keyboard was challenging. Luckily, I didn’t have to solder, but still, I bent quite a few switch pins. I love the muted sound of the switches and I’m proud of how it turned out.
 
@@ -39,9 +39,9 @@ I was fortunate enough to get my hands on a Steam Deck last month. I’d been wa
 
 ::: row-double
 
-![Playing my Steam Deck at the beach in Half Moon Bay](2022-07-20-steam-deck-beach.png 'Playing my Steam Deck at the beach in Half Moon Bay')
+![Playing my Steam Deck at the beach in Half Moon Bay](images/2022-07-20-steam-deck-beach.png 'Playing my Steam Deck at the beach in Half Moon Bay')
 
-![Playing my Steam Deck at Game Night with my cat](2022-07-20-steam-deck-cat.jpg 'Playing my Steam Deck at Game Night with my cat')
+![Playing my Steam Deck at Game Night with my cat](images/2022-07-20-steam-deck-cat.jpg 'Playing my Steam Deck at Game Night with my cat')
 
 :::
 
@@ -53,17 +53,17 @@ Spending time with the people I love has been the highlight of this year. Even t
 
 ::: row-triple
 
-![Boba with Hayden](2022-07-20-hayden.jpg 'Boba with Hayden')
+![Boba with Hayden](images/2022-07-20-hayden.jpg 'Boba with Hayden')
 
-![Father’s Day with family](2022-07-20-dad.jpg 'Father’s Day with family')
+![Father’s Day with family](images/2022-07-20-dad.jpg 'Father’s Day with family')
 
-![Beach with Jeselle](2022-07-20-jeselle.jpg 'Beach with Jeselle')
+![Beach with Jeselle](images/2022-07-20-jeselle.jpg 'Beach with Jeselle')
 
-![Ice cream with Richard](2022-07-20-richard.jpg 'Ice cream with Richard')
+![Ice cream with Richard](images/2022-07-20-richard.jpg 'Ice cream with Richard')
 
-![Me at Float Pack Friday](2022-07-20-float-pack.jpg 'Me at Float Pack Friday')
+![Me at Float Pack Friday](images/2022-07-20-float-pack.jpg 'Me at Float Pack Friday')
 
-![Cooking wings with Phil](2022-07-20-phil.jpg 'Cooking wings with Phil')
+![Cooking wings with Phil](images/2022-07-20-phil.jpg 'Cooking wings with Phil')
 
 :::
 
@@ -73,17 +73,17 @@ Last but certainly not least, I’ve been spending a *lot* of time with my cat, 
 
 ::: row-triple
 
-![Cat in the garden](2022-07-20-cat-garden.jpg 'Cat in the garden')
+![Cat in the garden](images/2022-07-20-cat-garden.jpg 'Cat in the garden')
 
-![Cat in someone’s garage](2022-07-20-cat-garage.jpg 'Cat in someone’s garage')
+![Cat in someone’s garage](images/2022-07-20-cat-garage.jpg 'Cat in someone’s garage')
 
-![Cat with me and Korilakkuma](2022-07-20-cat-plush.jpg 'Cat with me and Korilakkuma')
+![Cat with me and Korilakkuma](images/2022-07-20-cat-plush.jpg 'Cat with me and Korilakkuma')
 
-![Cat at the park](2022-07-20-cat-park.jpg 'Cat at the park')
+![Cat at the park](images/2022-07-20-cat-park.jpg 'Cat at the park')
 
-![Cat on his cat tree](2022-07-20-cat-perch.jpg 'Cat on his cat tree')
+![Cat on his cat tree](images/2022-07-20-cat-perch.jpg 'Cat on his cat tree')
 
-![Cat at the beach](2022-07-20-cat-beach.jpg 'Cat at the beach')
+![Cat at the beach](images/2022-07-20-cat-beach.jpg 'Cat at the beach')
 
 :::
 

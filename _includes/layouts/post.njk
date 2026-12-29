@@ -61,4 +61,6 @@ eleventyComputed:
 	{{ content | images("lightbox") | safe }}
 </div>
 
-{% if code == true %}<script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>{% endif %}
+{% if 'class="codepen"' in content %}
+  <script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>
+{% endif %}

@@ -65,6 +65,7 @@ export default function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy({
 		"static/images/favicons": "/",
 		"_includes/svg": "static/images/svg",
+		"posts/images/*.svg": "static/images/posts",
 		"node_modules/gsap/dist/gsap.min.js": "static/js/lib/gsap/gsap.min.js",
 		"node_modules/gsap/dist/ScrollTrigger.min.js": "static/js/lib/gsap/scroll-trigger.min.js",
 		"node_modules/gsap/dist/TextPlugin.min.js": "static/js/lib/gsap/text.min.js",

@@ -3,8 +3,6 @@ date: 2022-03-11
 title: Mourning online.
 external: [{"platform": "medium","url": "https://gabriellewee.medium.com/mourning-online-ac086c4eb87e"}]
 ---
-Late last year, my paternal grandmother passed away. She was an incredible woman, flaws and all. I wrote a short eulogy for her funeral.
-
 > One of my earliest memories of my grandmother was when I was about five years old. My parents had left me at her house for a few hours, and upon returning, found me hiding behind the sofa. They asked me what was wrong, and I told them I didn’t want to eat anymore. Ngin Ngin had fed me so much that I had finally had enough and had to remove myself from the situation.
 >
 > That was how Ngin Ngin was. Whenever I called or visited, she always greeted me by asking me if I wanted food. “Hoo mm oo” was her favorite phrase with me. “Do you want this?” And she would wave some delicious home cooked food in front of my face. One time I told her how much I loved her fu jook soup, and that ended up being the only soup she’d make for me for the next fifteen years.
@@ -17,13 +15,13 @@ Late last year, my paternal grandmother passed away. She was an incredible woman
 
 <!--more-->
 
-![Me and Ngin Ngin](2022-03-11-baby.jpg 'Me and Ngin Ngin')
+![Me and Ngin Ngin](images/2022-03-11-baby.jpg 'Me and Ngin Ngin')
 
 ::: row-double
 
-![Me and Ngin Ngin visiting Ye Ye](2022-03-11-toddler.jpg 'Me and Ngin Ngin visiting Ye Ye')
+![Me and Ngin Ngin visiting Ye Ye](images/2022-03-11-toddler.jpg 'Me and Ngin Ngin visiting Ye Ye')
 
-![Me and Ngin Ngin at one of her recent birthdays](2022-03-11-adult.jpg 'Me and Ngin Ngin at one of her recent birthdays')
+![Me and Ngin Ngin at one of her recent birthdays](images/2022-03-11-adult.jpg 'Me and Ngin Ngin at one of her recent birthdays')
 
 :::
 

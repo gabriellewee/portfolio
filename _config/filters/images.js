@@ -1,6 +1,17 @@
+import path from 'path';
+import fs from 'fs';
 import Image from '@11ty/eleventy-img';
 import { nbspFilter } from '../filters/posts.js';
-import { stats as getStats, findExtension } from '../shortcodes/images.js'
+import { stats as getStats, findExtension } from '../shortcodes/images.js';
+
+const imageRoots = ['./posts', './archive'];
+const resolveImage = (src) => {
+	for (const root of imageRoots) {
+		const candidate = `${root}/${src}`;
+		if (fs.existsSync(candidate)) return candidate;
+	}
+	throw new Error(`Image not found in ${imageRoots.join(' or ')}: ${src}`);
+};
 
 export const images = async (post, option) => {
 	const pattern = /<\s*p><img src="(?<src>[^<]*)" alt="(?<alt>[^<]*)" title="(?<title>[^<]*)"><\/p>/g;
@@ -18,10 +29,11 @@ export const images = async (post, option) => {
 
 	for (const image of matches) {
 		const src = image.groups.src;
-		const url = `./static/images/posts/${src}`;
+		const fileName = path.basename(src);
+		const url = resolveImage(src);
 		const alt = image.groups.alt;
 		const title = image.groups.title;
-		const name = src.split(".")[0];
+		const name = path.parse(src).name;
 		const file = findExtension(src);
 
 		const { theme, average } = await getStats(url, "color", "top left");
@@ -31,7 +43,7 @@ export const images = async (post, option) => {
 			const width = metadata.webp?.[0]?.width ?? 100;
 			const height = metadata.webp?.[0]?.height ?? 100;
 
-			const picture = `<picture style="--background: ${average}"><img src="/static/images/posts/${src}" alt="${alt}" width="${width}" height="${height}"/></picture>`;
+			const picture = `<picture style="--background: ${average}"><img src="/static/images/posts/${fileName}" alt="${alt}" width="${width}" height="${height}"/></picture>`;
 
 			if (option === "lightbox") {
 				const figure = `

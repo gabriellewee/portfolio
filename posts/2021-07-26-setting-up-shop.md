@@ -1,7 +1,6 @@
 ---
 date: 2021-07-26
 title: Setting up shop.
-code: true
 ---
 It’s been a while since I’ve really done a proper update on this website. I’d like to talk through the last few years of this site, and what I did to make this current iteration happen.
 
@@ -9,19 +8,19 @@ It’s been a while since I’ve really done a proper update on this website. I�
 
 Previously, I hosted this website on [Github Pages](https://pages.github.com) and used a static site generator called [Cactus](https://github.com/eudicots/Cactus) to build my files.
 
-![Previous website home page](2021-07-26-website-home.png 'Previous website home page')
+![Previous website home page](images/2021-07-26-website-home.png 'Previous website home page')
 
 ::: row-double
 
-![Previous website project page information](2021-07-26-website-project-top.png 'Previous website project page information')
+![Previous website project page information](images/2021-07-26-website-project-top.png 'Previous website project page information')
 
-![Previous website project page styles](2021-07-26-website-project-middle.png 'Previous website project page styles')
+![Previous website project page styles](images/2021-07-26-website-project-middle.png 'Previous website project page styles')
 
 :::
 
 I was (and still am) really proud of this portfolio. It was my first big project out of college, and it got featured a few times on various sites. I experimented with different layout techniques and for the first time, created an extensive set of my own icons and thumbnails.
 
-![Website thumbnail icons I created for my portfolio](2021-07-26-portfolio-icons.png 'Website thumbnail icons I created for my portfolio')
+![Website thumbnail icons I created for my portfolio](images/2021-07-26-portfolio-icons.png 'Website thumbnail icons I created for my portfolio')
 
 After this, I didn’t update my portfolio for almost four years. I started working at [Apple](https://apple.com) in 2017 as a vendor and transitioned to full-time in 2018, so there really wasn’t any need to change things up. I also really liked the design and couldn’t think of how to change it.
 
@@ -29,7 +28,7 @@ After this, I didn’t update my portfolio for almost four years. I started work
 
 Finally, last year, during the height of the pandemic, I decided I needed to change things up. I still didn’t have a clue what it should look like, but my work was badly outdated, so I decided to just make it more of a landing page with links to websites that I _was_ updating regularly.
 
-![Landing page version](2021-07-26-website-v4.png 'Landing page version')
+![Landing page version](images/2021-07-26-website-v4.png 'Landing page version')
 
 ## Current version
 
@@ -37,7 +36,7 @@ This year is the year I decided to build a full website again. I really wanted s
 
 I came up with a design that is busy but organized. Each section represents one of my interests and has its own styles and colors. There’s also light and dark versions of this site. I chose [Faune](http://cnap.graphismeenfrance.fr/faune/en.html) as the main font because I really loved the unusual-looking italics.
 
-![Current website](2021-07-26-current-website.png 'Current website')
+![Current website](images/2021-07-26-current-website.png 'Current website')
 
 This site is built with [Eleventy](http://11ty.dev) and is hosted on Netlify. I chose Netlify because of the ease of use and plethora of configuration options and plugins. Eleventy is easy to learn and has the most flexibility out of the static site generators I was looking at.
 
@@ -86,7 +85,7 @@ Another no-JS component is the lightbox. I found this ingenious solution that us
 
 I styled it with some basic CSS transitions and a loading icon, then added enhanced Javascript functionality on top to cycle through images and use keyboard shortcuts. The background is separate from the image so that it doesn’t fade in and out when you use the arrow key to tab to another image.
 
-![Click on this sunset photo to try out the lightbox](2021-07-26-home.jpg 'Click on this sunset photo to try out the lightbox')
+![Click on this sunset photo to try out the lightbox](images/2021-07-26-home.jpg 'Click on this sunset photo to try out the lightbox')
 
 ## Eleventy
 

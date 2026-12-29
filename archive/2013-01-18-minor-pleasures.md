@@ -8,7 +8,7 @@ Today was certainly one of those days. Sore throat, stuffy nose, coughing and sn
 
 <!--more-->
 
-![Business card mockup](2013-01-18-mockup.png 'Business card mockup')
+![Business card mockup](images/2013-01-18-mockup.png 'Business card mockup')
 
 The colors are so bright and cheerful - I’m thinking of switching up my blog theme colors to match. Hopefully I can find a place to die-cut these inexpensively. The fun part was the QR code - no matter how many times I scan it I can’t get over how awesome that technology is!
 
@@ -16,9 +16,9 @@ I just got yet another new pair of glasses. The blue pair from the last post bro
 
 ::: row-double no-figcaption
 
-![Glasses kit](2013-01-18-kit-1.jpg 'Glasses kit')
+![Glasses kit](images/2013-01-18-kit-1.jpg 'Glasses kit')
 
-![Glasses kit](2013-01-18-kit-2.jpg 'Glasses kit')
+![Glasses kit](images/2013-01-18-kit-2.jpg 'Glasses kit')
 
 :::
 
@@ -28,9 +28,9 @@ Overall I’m completely satisfied with the new glasses and hope they last a lon
 
 ::: row-double no-figcaption
 
-![Glasses](2013-01-18-glasses-1.jpg 'Glasses')
+![Glasses](images/2013-01-18-glasses-1.jpg 'Glasses')
 
-![Glasses](2013-01-18-glasses-2.jpg 'Glasses')
+![Glasses](images/2013-01-18-glasses-2.jpg 'Glasses')
 
 :::
 
@@ -38,9 +38,9 @@ I decided that for Comic Con this year, I’ll be cosplaying as the human form o
 
 ::: row-double
 
-![Human Luna](2013-01-18-luna-1.jpg 'Human Luna')
+![Human Luna](images/2013-01-18-luna-1.jpg 'Human Luna')
 
-![Human Luna illustration by @azuki_anxxx](2013-01-18-luna-2.jpg 'Human Luna illustration by @azuki_anxxx')
+![Human Luna illustration by @azuki_anxxx](images/2013-01-18-luna-2.jpg 'Human Luna illustration by @azuki_anxxx')
 
 :::
 

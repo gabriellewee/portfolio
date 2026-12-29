@@ -1,4 +1,4 @@
-import { images } from "../filters/images.js";
+import { images } from '../filters/images.js';
 import { nbspFilter } from '../filters/posts.js';
 
 export const excerpt = async (post, option) => {

@@ -1,7 +1,6 @@
 ---
 date: 2023-01-30
 title: New year, new design.
-code: true
 ---
 I think I force myself to keep up with all the new things happening in web development by making myself redesign my site every couple of years or so. I never really consciously sit down to make comps and figure out all the details. The process is really more of me noodling on an idea I’ve had for a while until it crystallizes into something I can use.
 
@@ -30,7 +29,7 @@ I also imported photo posts from the previous site as well as the collection pag
 
 This was the first opportunity that I had seen to try out container queries, which I’m really excited about. I attended An Event Apart 2022 in San Francisco last year and learned about container queries from [Chris Coyier](https://chriscoyier.net) and [Val Head](https://valhead.com).
 
-![Different photo overlay layouts for different container widths](2023-01-30-photo-overlays.png 'Different photo overlay layouts for different container widths')
+![Different photo overlay layouts for different container widths](images/2023-01-30-photo-overlays.png 'Different photo overlay layouts for different container widths')
 
 Portrait photos by default take up half the container width while landscape photos take up the entire container width, but with some photos I overrode the width to emphasize or deemphasize the post. If the post has enough width and height, a thumbnail of the photo shows up that when clicked, expands into a lightbox. If the container isn’t tall enough to show a thumbnail, the text “Expand” replaces the thumbnail. On browsers that don’t support container queries, the overlay is scrollable to view all content.
 

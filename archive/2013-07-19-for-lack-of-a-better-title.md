@@ -17,9 +17,9 @@ We got so much positive feedback from the community that we decided to continue 
 
 ::: row-double
 
-![con·cious website screenshot](2013-07-19-con-scio-us.png 'Check us out at the official con·cious website!')
+![con·cious website screenshot](images/2013-07-19-con-scio-us.png 'Check us out at the official con·cious website!')
 
-![con·cious keychain cards](2013-07-19-con-scio-us-cards.jpg 'Hayley’s photo of the keychain cards she laminated for Comic Con!')
+![con·cious keychain cards](images/2013-07-19-con-scio-us-cards.jpg 'Hayley’s photo of the keychain cards she laminated for Comic Con!')
 
 :::
 
@@ -29,11 +29,11 @@ Ashley’s mom actually got us into a real hospital the night before for an amaz
 
 ::: row-triple
 
-![My wig for cosplaying Marshall Lee drying upside down](2013-07-19-wig.png 'For the sake of cosplay…')
+![My wig for cosplaying Marshall Lee drying upside down](images/2013-07-19-wig.png 'For the sake of cosplay…')
 
-![A selfie in my Marshall Lee cosplay](2013-07-19-marshall-lee.jpg 'Me as Marshall Lee')
+![A selfie in my Marshall Lee cosplay](images/2013-07-19-marshall-lee.jpg 'Me as Marshall Lee')
 
-![Ashley cosplaying as a Pyramid Head/Silent Hill nurse](2013-07-19-silent-hill.jpg 'Ashley as Pyramid Nurse')
+![Ashley cosplaying as a Pyramid Head/Silent Hill nurse](images/2013-07-19-silent-hill.jpg 'Ashley as Pyramid Nurse')
 
 :::
 
@@ -41,7 +41,7 @@ It was crazy busy and full of amazing cosplayers and booths and panels! I attend
 
 I also ended up with quite a few goodies -
 
-![Artist Alley goodies](2013-07-19-goodies.jpg 'Artist Alley goodies')
+![Artist Alley goodies](images/2013-07-19-goodies.jpg 'Artist Alley goodies')
 
 I’d been drooling over the Sailor Senshi print for months - since Animation on Display in February, actually - and I finally gave in and bought it! Such a beautiful print, and Sailor Saturn is right up front where she belongs. Love her so much.
 
@@ -51,23 +51,23 @@ Some WIP shots -
 
 ::: row-triple
 
-![Ball bounce](2013-07-19-light-ball.jpg 'Ball bounce')
+![Ball bounce](images/2013-07-19-light-ball.jpg 'Ball bounce')
 
-![Link Kirby](2013-07-19-link-kirby.jpg 'Link Kirby')
+![Link Kirby](images/2013-07-19-link-kirby.jpg 'Link Kirby')
 
-![Mew tail Wave](2013-07-19-mew.jpg 'Mew tail Wave')
+![Mew tail Wave](images/2013-07-19-mew.jpg 'Mew tail Wave')
 
 :::
 
 ::: row-double
 
-![Cat and mouse](2013-07-19-take.jpg 'Cat & mouse')
+![Cat and mouse](images/2013-07-19-take.jpg 'Cat & mouse')
 
-![Kingdom Rush](2013-07-19-sync.jpg 'Kingdom Rush')
+![Kingdom Rush](images/2013-07-19-sync.jpg 'Kingdom Rush')
 
-![Claymation set](2013-07-19-claymation.jpg 'Claymation set')
+![Claymation set](images/2013-07-19-claymation.jpg 'Claymation set')
 
-![Mechanical mouse animation sketches](2013-07-19-final.jpg 'Mechanical mouse animation sketches')
+![Mechanical mouse animation sketches](images/2013-07-19-final.jpg 'Mechanical mouse animation sketches')
 
 :::
 
@@ -86,21 +86,21 @@ I’m going to start an Etsy shop soon for friendship bracelets! I’ve been mak
 
 ::: row-triple no-figcaption
 
-![Friendship bracelet](2013-07-19-fb-1.jpg 'Friendship bracelet')
+![Friendship bracelet](images/2013-07-19-fb-1.jpg 'Friendship bracelet')
 
-![Friendship bracelet](2013-07-19-fb-2.jpg 'Friendship bracelet')
+![Friendship bracelet](images/2013-07-19-fb-2.jpg 'Friendship bracelet')
 
-![Friendship bracelet](2013-07-19-fb-3.jpg 'Friendship bracelet')
+![Friendship bracelet](images/2013-07-19-fb-3.jpg 'Friendship bracelet')
 
-![Friendship bracelet](2013-07-19-fb-4.jpg 'Friendship bracelet')
+![Friendship bracelet](images/2013-07-19-fb-4.jpg 'Friendship bracelet')
 
-![Friendship bracelet](2013-07-19-fb-5.jpg 'Friendship bracelet')
+![Friendship bracelet](images/2013-07-19-fb-5.jpg 'Friendship bracelet')
 
-![Friendship bracelet](2013-07-19-fb-6.jpg 'Friendship bracelet')
+![Friendship bracelet](images/2013-07-19-fb-6.jpg 'Friendship bracelet')
 
 :::
 
-![Friendship bracelet](2013-07-19-fb-7.jpg 'Friendship bracelet')
+![Friendship bracelet](images/2013-07-19-fb-7.jpg 'Friendship bracelet')
 
 Eeveelution pixel art I made in anticipation of a Pokemon friendship bracelet. Based off of [this post](http://croxasworld.tumblr.com/post/23236722570/via-albinoosh) - sorry I can’t find the original!
 
@@ -115,9 +115,9 @@ Ordered new business cards (altered from the original mockup I created) and sung
 
 ::: row-double
 
-![Round sunglasses](2013-07-19-giant-vintage.jpg 'Round sunglasses')
+![Round sunglasses](images/2013-07-19-giant-vintage.jpg 'Round sunglasses')
 
-![Business cards](2013-07-19-moo.jpg 'Business cards')
+![Business cards](images/2013-07-19-moo.jpg 'Business cards')
 
 :::
 

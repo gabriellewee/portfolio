@@ -6,7 +6,5 @@ package-lock.json
 .cache/
 .env
 posts/.obsidian/
-posts/images/
 archive/.obsidian/
-archive/images/
 recipes/.obsidian/

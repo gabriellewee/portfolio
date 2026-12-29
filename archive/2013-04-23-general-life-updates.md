@@ -6,7 +6,7 @@ Finally got my new design up, after over a month! I’ve been getting more and m
 
 <!--more-->
 
-![Skeleton war drawing](2013-04-23-skeletons.jpg 'Skeleton war drawing')
+![Skeleton war drawing](images/2013-04-23-skeletons.jpg 'Skeleton war drawing')
 
 The human skeletons are riding cheetahs, if you’re wondering. I loved the way even a cheetah’s skeleton looks lean and graceful, built perfectly for running. I considered trying out different animal skeletons for each rider, but that would be far too much detail and ruin the overall effect.
 
@@ -14,9 +14,9 @@ Also, some drawing exercises I never posted -
 
 ::: row-double
 
-![Hand sketch 1](2013-04-23-hand-1.jpg 'Hand sketch 1')
+![Hand sketch 1](images/2013-04-23-hand-1.jpg 'Hand sketch 1')
 
-![Hand sketch 2](2013-04-23-hand-2.jpg 'Hand sketch 2')
+![Hand sketch 2](images/2013-04-23-hand-2.jpg 'Hand sketch 2')
 
 :::
 
@@ -32,9 +32,9 @@ I only have photos with a few cosplayers but these are the best photos ever even
 
 ::: row-double
 
-![@charmiesweets’s FFXIII Lightning cosplay](2013-04-23-charmie.jpg '@charmiesweets as Lightning from FFXIII’)
+![@charmiesweets’s FFXIII Lightning cosplay](images/2013-04-23-charmie.jpg '@charmiesweets as Lightning from FFXIII’)
 
-![Colin’s Pokémon James cosplay](2013-04-23-colin.jpg 'Colin as James from Pokémon')
+![Colin’s Pokémon James cosplay](images/2013-04-23-colin.jpg 'Colin as James from Pokémon')
 
 :::
 
@@ -46,17 +46,17 @@ Some stolen Instagram shots:
 
 ::: row-triple
 
-![Lightning by @charmiesweets](2013-04-23-ffxiii.jpg '@charmiesweets')
+![Lightning by @charmiesweets](images/2013-04-23-ffxiii.jpg '@charmiesweets')
 
-![Precious by @erikestrada](2013-04-23-precious.jpg '@erikestrada')
+![Precious by @erikestrada](images/2013-04-23-precious.jpg '@erikestrada')
 
-![Snake by @epicepix_](2013-04-23-snake.jpg '@epicepix_')
+![Snake by @epicepix_](images/2013-04-23-snake.jpg '@epicepix_')
 
-![Rainbow Dash by @tracygraveslom](2013-04-23-rainbow-dash.jpg '@tracygraveslom')
+![Rainbow Dash by @tracygraveslom](images/2013-04-23-rainbow-dash.jpg '@tracygraveslom')
 
-![James by @tracygraveslom](2013-04-23-james.jpg '@tracygraveslom')
+![James by @tracygraveslom](images/2013-04-23-james.jpg '@tracygraveslom')
 
-![Group photo by @tracygraveslom](2013-04-23-group.jpg '@tracygraveslom')
+![Group photo by @tracygraveslom](images/2013-04-23-group.jpg '@tracygraveslom')
 
 :::
 
