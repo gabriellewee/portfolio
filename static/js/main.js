@@ -85,10 +85,12 @@ if (container) {
 			window.iso = layout(container, "data-grid", "data-grid-item");
 		}
 
+		const mediaQuery = container.getAttribute("data-query") || "(min-width: 568px) and (max-height: 450px), (min-width: 768px)"
+
 		waitForGlobals(["gsap", "ScrollTrigger"], (gsap, ScrollTrigger) => {
 			gsap.registerPlugin(ScrollTrigger);
 			const gmm = gsap.matchMedia();
-			gmm.add("(min-width: 568px) and (max-height: 450px), (min-width: 768px)", () => {
+			gmm.add(mediaQuery, () => {
 				if (!window.iso) {
 					window.iso = layout(container, "data-grid", "data-grid-item");
 				}

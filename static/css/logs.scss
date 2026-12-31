@@ -4,14 +4,9 @@
 @use 'partials/components/thumbnail';
 
 .post-header {
-	--max-width: calc(var(--p)*4 + env(safe-area-inset-left) + env(safe-area-inset-right));
 	margin-top: calc(var(--p)*4);
 	width: 100%;
 	grid-column-end: span 12;
-
-	@include viewport($content-width) {
-		max-width: var(--width);
-	}
 
 	&:first-child {
 		margin-top: 0;
@@ -21,6 +16,10 @@
 		font-size: clamp(4rem, 9vw, 8rem);
 		line-height: 1;
 		@include font-settings(1000, var(--font-width-120));
+		@include viewport($iphone-max, max) {
+			padding-left: calc((var(--p)*2) + env(safe-area-inset-left));
+			padding-right: calc((var(--p)*2) + env(safe-area-inset-right));
+		}
 	}
 }
 
@@ -40,7 +39,7 @@
 	.group-start {
 		border-top: 1px solid color-mix(var(--color-primary) 20%, var(--background-body));
 	}
-	tr:not(.group-start) > th::after, tr:not(:last-child) td[rowspan]::after {
+	tbody tr:not(.group-start) > th::before, tbody tr:not(:last-child) td[rowspan]::before {
 		display: block;
 		content: "";
 		position: absolute;
@@ -71,7 +70,7 @@
 	tbody th {
 		font-family: var(--font-serif-text);
 		font-size: 1.25rem;
-		@include font-settings(300, 100%, "ss06" on);
+		@include font-settings(500, 100%, "ss06" on);
 		@include viewport(medium) {
 			font-size: 1.5rem;
 		}

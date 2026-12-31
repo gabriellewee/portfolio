@@ -21,7 +21,7 @@ eleventyNavigation:
 {% from "macros.njk" import author, controls, date, header, indicator %}
 
 <section class="content" aria-label="Books">
-	<div class="posts" data-grid data-scroll>
+	<div class="posts" data-grid data-scroll data-query="(min-width: 440px)">
 		{% if chunk.range %}
 			{% set range = chunk.range %}
 			<div class="post-header" data-grid-item data-post-append{% if pagination.pageNumber == 0 %} data-anim{% endif %}>
