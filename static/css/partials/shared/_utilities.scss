@@ -1,12 +1,14 @@
-@use 'sass:color';
+@use "sass:color";
+@use "sass:list";
 @use "sass:math";
-@use 'sass:string';
+@use "sass:map";
+@use "sass:string";
 
 // viewports
 $iphone-mini: 320px;
 $iphone: 375px;
-$iphone-max: 414px;
-$ipad-mini: 768px;
+$iphone-max: 440px;
+$ipad-mini: 744px;
 $ipad-11: 834px;
 $mbp-14: 1512px;
 $mbp-16: 1728px;
@@ -22,36 +24,42 @@ $content-width: 70rem;
 }
 
 // mixins
-@mixin viewport($viewport) {
-	@if $viewport == "medium" {
-		@media screen and (min-width: $medium) and (max-height: 450px), screen and (min-width: $ipad-mini) {
-			@content;
-		}
-	} @else if $viewport == "small" {
-		@media screen and (max-width: #{$medium - 1px}) and (min-height: 451px), screen and (max-width: #{$ipad-mini}) {
-			@content;
-		}
-	} @else {
-		@media screen and (min-width: $viewport) {
-			@content;
-		}
+@mixin viewport($viewport, $width: min) {
+	$medium-up: "screen and (min-width: #{$medium}) and (max-height: 450px), screen and (min-width: #{$ipad-mini})";
+	$below-medium: "screen and (max-width: #{$medium - 0.02px}), screen and (max-width: #{$ipad-mini - 0.02px}) and (min-height: 450.02px)";
+
+	$query: "screen and (min-width: #{$viewport})";
+
+	@if $viewport == "small" or ($viewport == "medium" and $width == max) {
+		$query: $below-medium;
+	} @else if $viewport == "medium" {
+		$query: $medium-up;
+	} @else if $width == max {
+		$query: "screen and (max-width: #{$viewport - 0.02px})";
+	}
+
+	@media #{$query} {
+		@content;
 	}
 }
 
-@mixin container($container, $a, $b: $a) {
-	@supports not(container-type: inline-size) {
-		@include viewport($a) {
+@mixin container($container, $a, $b: $a, $width: min) {
+	@supports not (container-type: inline-size) {
+		@include viewport($a, $width) {
 			@content;
 		}
 	}
-	@if (string.index(#{$b}, "min")) {
-		@container #{$container} #{$b} {
-			@content;
-		}
-	} @else {
-		@container #{$container} (min-width: #{$b}) {
-			@content;
-		}
+
+	$query: "#{$b}";
+	@if not string.index($query, "(") {
+		$query: "(min-width: #{$query})";
+	}
+	@if $width == max {
+		$query: "not (#{$query})";
+	}
+
+	@container #{$container} #{$query} {
+		@content;
 	}
 }
 
@@ -111,61 +119,66 @@ $content-width: 70rem;
 }
 
 @mixin theme($theme, $root: false) {
-	@if $root == true {
-		@media (prefers-color-scheme: #{$theme}) {
+	@if $theme == light {
+		@if $root {
+			:root, :root.theme-light {
+				@content;
+			}
+		} @else {
+			&, .theme-light & {
+				@content;
+			}
+		}
+	} @else if $theme == dark {
+		@media (prefers-color-scheme: dark) {
+			@if $root {
+				:root {
+					@content;
+				}
+			} @else {
+				@content;
+			}
+		}
+
+		$toggle: ":root:has(#option-theme:not(.inactive):checked)";
+		@if $root {
+			#{$toggle} {
+				@content;
+			}
+			:root.theme-dark {
+				@content;
+			}
+		} @else {
+			#{$toggle} & {
+				@content;
+			}
+			.theme-dark & {
+				@content;
+			}
+		}
+	}
+}
+
+@mixin contrast($root: false) {
+	$toggle: ":root:has(#option-contrast:not(.inactive):checked)";
+	@media (prefers-contrast: more) {
+		@if $root {
 			:root {
 				@content;
 			}
-		}
-		@if $theme == dark {
-			:root:has(#option-theme:not(.inactive):checked) {
-				@content;
-			}
-		} @else if $theme == light {
-			:root {
-				@content;
-			}
-		}
-		:root.theme-#{$theme} {
-			@content;
-		}
-	} @else {
-		@media (prefers-color-scheme: #{$theme}) {
-			@content;
-		}
-		@if $theme == dark {
-			:root:has(#option-theme:not(.inactive):checked) & {
-				@content;
-			}
-		} @else if $theme == light {
-			& {
-				@content;
-			}
-		}
-		.theme-#{$theme} & {
+		} @else {
 			@content;
 		}
 	}
- }
-
-@mixin contrast($root: false) {
-	@if $root == true {
-		@media (prefers-contrast: more) {
-			:root {
-				@content;
-			}
-		}
-		:root:has(#option-contrast:not(.inactive):checked) {
+	@if $root {
+		#{$toggle} {
 			@content;
 		}
 		.theme-contrast {
 			@content;
 		}
 	} @else {
-		@media (prefers-contrast: more) {
-			@content;
-		}
-		:root:has(#option-contrast:not(.inactive):checked) & {
+		#{$toggle} & {
 			@content;
 		}
 		.theme-contrast & {
@@ -215,52 +228,45 @@ $content-width: 70rem;
 		border-radius: 0;
 		clip-path: unset;
 	} @else {
-		@if $dir == up {
-			@include clip-path(false) {
-				border-top-left-radius: #{$cut + 1px};
-				border-top-right-radius: #{$cut + 1px};
-			}
-			@include clip-path {
-				clip-path: polygon(#{$cut} 0%, calc(100% - #{$cut}) 0%, 100% #{$cut}, 100% 100%, 0 100%, 0% #{$cut});
-			}
-		} @else if $dir == down {
-			@include clip-path(false) {
-				border-bottom-left-radius: #{$cut + 1px};
-				border-bottom-right-radius: #{$cut + 1px};
-			}
-			@include clip-path {
-				clip-path: polygon(100% 0, 100% calc(100% - #{$cut}), calc(100% - #{$cut}) 100%, #{$cut} 100%, 0% calc(100% - #{$cut}), 0 0);
-			}
-		} @else if $dir == left {
-			@include clip-path(false) {
-				border-top-left-radius: #{$cut + 1px};
-				border-bottom-left-radius: #{$cut + 1px};
-			}
-			@include clip-path {
-				clip-path: polygon(#{$cut} 0%, 100% 0, 100% 100%, #{$cut} 100%, 0% calc(100% - #{$cut}), 0% #{$cut});
-			}
-		} @else if $dir == right {
-			@include clip-path(false) {
-				border-top-right-radius: #{$cut + 1px};
-				border-bottom-right-radius: #{$cut + 1px};
-			}
-			@include clip-path {
-				clip-path: polygon(0 0, calc(100% - #{$cut}) 0%, 100% #{$cut}, 100% calc(100% - #{$cut}), calc(100% - #{$cut}) 100%, 0 100%);
-			}
-		} @else if $cut == 0 {
-			@include clip-path(false) {
+		$sides: (
+			up: (top-left, top-right),
+			down: (bottom-left, bottom-right),
+			left: (top-left, bottom-left),
+			right: (top-right, bottom-right),
+		);
+		$corners: map.get($sides, $dir) or (top-left, top-right, bottom-right, bottom-left);
+		@if $cut == 0 {
+			$corners: ();
+		}
+
+		$tl: "0% 0%";
+		$tr: "100% 0%";
+		$br: "100% 100%";
+		$bl: "0% 100%";
+
+		@if list.index($corners, top-left) {
+			$tl: "0% #{$cut}, #{$cut} 0%";
+		}
+		@if list.index($corners, top-right) {
+			$tr: "calc(100% - #{$cut}) 0%, 100% #{$cut}";
+		}
+		@if list.index($corners, bottom-right) {
+			$br: "100% calc(100% - #{$cut}), calc(100% - #{$cut}) 100%";
+		}
+		@if list.index($corners, bottom-left) {
+			$bl: "#{$cut} 100%, 0% calc(100% - #{$cut})";
+		}
+
+		@include clip-path(false) {
+			@if $cut == 0 {
 				border-radius: 0;
 			}
-			@include clip-path {
-				clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+			@each $corner in $corners {
+				border-#{$corner}-radius: #{$cut + 1px};
 			}
-		} @else {
-			@include clip-path(false) {
-				border-radius: #{$cut + 1px};
-			}
-			@include clip-path {
-				clip-path: polygon(#{$cut} 0%, calc(100% - #{$cut}) 0%, 100% #{$cut}, 100% calc(100% - #{$cut}), calc(100% - #{$cut}) 100%, #{$cut} 100%, 0% calc(100% - #{$cut}), 0% #{$cut});
-			}
+		}
+		@include clip-path {
+			clip-path: polygon(#{$tl}, #{$tr}, #{$br}, #{$bl});
 		}
 	}
 }

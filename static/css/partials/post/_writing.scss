@@ -8,14 +8,10 @@
 		}
 		h2 {
 			view-transition-name: title;
-			order: 2;
-			width: 100%;
 			font-size: 2rem;
 			line-height: 1.1;
 			@include font-settings(800, var(--font-width-120));
 			@include viewport(medium) {
-				order: 1;
-				width: unset;
 				font-size: 2.25rem;
 			}
 			a {

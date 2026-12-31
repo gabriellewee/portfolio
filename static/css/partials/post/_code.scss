@@ -33,13 +33,12 @@
 			flex-wrap: wrap;
 			order: 2;
 			width: 100%;
+
 			@include container(header, medium, $iphone-max) {
-				align-items: flex-start;
-				align-content: flex-start;
-			}
-			@include container(header, $ipad-mini) {
-				align-items: center;
-				align-content: center;
+				@include container(header, $ipad-mini, $width: max) {
+					align-items: flex-start;
+					align-content: flex-start;
+				}
 			}
 		}
 		.post-header-left, .post-headline {
@@ -177,11 +176,11 @@
 			time {
 				margin-bottom: 0;
 				@include container(header, medium, $iphone-max) {
-					width: 100%;
 					text-align: right;
-				}
-				@include container(header, $ipad-mini) {
-					width: unset;
+
+					@include container(header, $ipad-mini, $width: max) {
+						width: 100%;
+					}
 				}
 			}
 			.expand, .external-expand {

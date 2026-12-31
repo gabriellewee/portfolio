@@ -169,19 +169,15 @@
 			}
 		}
 		h2 {
-			order: 2;
-			width: 100%;
-			@include container(header, medium, $iphone-max) {
-				order: 1;
-				width: unset;
+			@include container(header, medium, $iphone-max, max) {
+				order: 2;
+				width: 100%;
 			}
 		}
 		time {
-			order: 1;
-			margin-bottom: calc(var(--p)*1.25);
-			@include container(header, medium, $iphone-max) {
-				order: 2;
-				margin-bottom: 0;
+			@include container(header, medium, $iphone-max, max) {
+				order: 1;
+				margin-bottom: calc(var(--p)*1.25);
 			}
 		}
 	}
