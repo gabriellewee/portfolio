@@ -1,5 +1,20 @@
 [
 	{
+		"name": "marbled-godwit",
+		"date": "2026-11-17",
+		"location": "Corona del Mar State Beach, Corona del Mar, CA, USA",
+		"camera": "iPhone 18 Pro Max",
+		"editor": "iOS",
+		"tags": "outdoor nature beach landscape animal bird",
+		"description": "A marbled godwit foraging in wet sand at the shoreline, lit by low golden sun.",
+		"external": [
+			{
+				"platform": "instagram",
+				"url": "https://www.instagram.com/p/Df9KUddss38/"
+			}
+		]
+	},
+	{
 		"name": "otagi-nenbutsu-ji",
 		"date": "2025-11-30",
 		"location": "Otagi Nenbutsu-ji, Ukyo-ku, Kyoto, Japan",
@@ -12,8 +27,7 @@
 				"platform": "instagram",
 				"url": "https://www.instagram.com/p/DX0Adidgf3u/"
 			}
-		],
-		"size": "xs"
+		]
 	},
 	{
 		"name": "bamboo",
