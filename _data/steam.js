@@ -23,7 +23,7 @@ export default async function() {
 
 		const replacements = JSON.parse(process.env.STEAM_PLAYTESTS || '{}');
 
-		const gamesList = data.response.games.map(game => {
+		const gamesList = (data.response?.games ?? []).map(game => {
 			const appId = replacements[game.appid];
 			if (appId) {
 				return {

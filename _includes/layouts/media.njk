@@ -31,7 +31,7 @@
 						{{ header(post, post, category) }}
 					</header>
 					<div class="post-content">
-						<figure id="{{ slug }}" class="has-placeholder{% if file %} theme-{% stats media, 'theme', 'top left' %}{% endif %}" aria-label="{{ type | capitalize }}{% if post.location or post.title %}, {{ post.location or post.title }}{% endif %}"{% if post.description %} data-alt="{{ post.description }}"{% endif %} style="aspect-ratio:{% stats media, 'ratio' %}">
+						<figure id="{{ slug }}" class="has-placeholder{% if file %} theme-{% stats media, 'theme', 'top left' %}{% endif %} aspect-ratio" aria-label="{{ type | capitalize }}{% if post.location or post.title %}, {{ post.location or post.title }}{% endif %}"{% if post.description %} data-alt="{{ post.description }}"{% endif %} style="--aspect-ratio:{% stats media, 'ratio' %}">
 							{% if post.upscale %}
 								{{ upscale(post) }}
 							{% elseif post.svg == true %}

@@ -31,6 +31,7 @@ export default function (eleventyConfig) {
 	eleventyConfig.addFilter('demo', filters.demo);
 	eleventyConfig.addFilter('stripAttr', filters.stripAttr);
 	eleventyConfig.addFilter('description', filters.description);
+	eleventyConfig.addFilter('byBase', filters.byBase);
 
 	// plugins
 	eleventyConfig.addPlugin(plugins.eleventyNavigationPlugin);

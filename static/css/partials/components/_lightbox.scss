@@ -198,6 +198,10 @@
 	}
 }
 
+.lightbox, .lightbox-content {
+	z-index: var(--z-index, 0);
+}
+
 @media (scripting: none) {
 	.lightbox {
 		@include lightbox-overlay;

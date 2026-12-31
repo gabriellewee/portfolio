@@ -36,17 +36,17 @@ eleventyNavigation:
 					<h2>I’m an avid reader. Lately, I’ve been enjoying these books.</h2>
 				</header>
 
-				<ul class="grid">
-					{% for book in about.loans.timeline | limit(8) %}
-						<li>
-							<a class="post-thumbnail post-thumbnail-book book-{{ book.title.text | slugify }} theme-{% stats book.cover.url, 'theme', 'top left' %}" href="{{ book.title.url }}" target="_blank" style="--color: {{ book.cover.color }}">
-								{% external book.cover.url, book.title.text ~ " by " ~ book.author, 300, "eager" %}
+				<ul class="grid" data-subgrid>
+					{% for book in logs.years | limit(8) %}
+						<li data-subgrid-item>
+							<a class="post-thumbnail post-thumbnail-book book-{{ book.title | slugify }} theme-{% stats book.image, 'theme', 'top left' %}" href="{{ book.Link }}" target="_blank" style="--color: {% stats book.image, 'average' %}">
+								{% external book.image, book.title ~ " by " ~ book.Author, 300, "eager" %}
 							</a>
-							<p class="no-css"><a href="{{ book.title.url }}" target="_blank">{{ book.title.text }} by {{ book.author }}</a></p>
+							<p class="no-css"><a href="{{ book.Link }}" target="_blank">{{ book.title }} by {{ book.Author }}</a></p>
 						</li>
 					{% endfor %}
 				</ul>
-				<a class="button" href="https://kaladin.notion.site/Booklog-1e30033511688088b9c2c9a2589068f6?pvs=4"><span>View booklog</span></a>
+				<a class="button" href="/reads/"><span>View booklog</span></a>
 			</div>
 			<hr class="no-css"/>
 		</article>
@@ -99,7 +99,7 @@ eleventyNavigation:
 							<li>
 								{% if game.properties.Cover.files[0].file %}{% set cover = game.properties.Cover.files[0].file.url %}{% else %}{% set cover = game.properties.Cover.files[0].external.url %}{% endif %}
 								<a class="post-thumbnail post-thumbnail-game {{ game.properties.Title.title[0].plain_text | slugify }}" href="{{ game.properties.Link.url }}" target="_blank" rel="noopener noreferrer">
-									{% external cover, game.properties.Title.title[0].plain_text, 600, "lazy" %}
+									{% external cover, game.properties.Title.title[0].plain_text, 600 %}
 								</a>
 								<p class="no-css"><a href="{{ game.properties.Link.url }}" target="_blank" rel="noopener noreferrer">{{ game.properties.Title.title[0].plain_text }}</a></p>
 							</li>
@@ -200,7 +200,7 @@ eleventyNavigation:
 		</article>
 
 		<article class="post post-graphic post-size-s post-full-bleed" aria-label="Graphics" data-grid-item>
-			<div class="post-inner" data-anim style="aspect-ratio:{% stats './static/images/graphic/2017-05-10-crystal-carillon-large.svg', 'ratio' %}">
+			<div class="post-inner aspect-ratio" data-anim style="--aspect-ratio:{% stats './static/images/graphic/2017-05-10-crystal-carillon-large.svg', 'ratio' %}">
 				<header class="post-header">
 					<h2>I dabble in illustration and design.</h2>
 				</header>
@@ -217,7 +217,7 @@ eleventyNavigation:
 		</article>
 
 		<article class="post post-art post-size-s post-full-bleed" aria-label="Art and Plants" data-grid-item>
-			<div class="post-inner" data-anim style="aspect-ratio:{% stats './static/images/art/2020-03-12-melanochrysum.jpg', 'ratio' %}">
+			<div class="post-inner aspect-ratio" data-anim style="--aspect-ratio:{% stats './static/images/art/2020-03-12-melanochrysum.jpg', 'ratio' %}">
 				<header class="post-header">
 					<h2>I draw art and collect plants.</h2>
 				</header>

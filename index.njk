@@ -64,7 +64,7 @@ eleventyNavigation:
 					{% endif %}
 					<div class="post-content{% if post.data.category in ['writing', 'cooking'] %} post-text{% endif %}"{% if post.data.background %} style="--background: {{ post.data.background }}"{% endif %}>
 						{% if post.data.category == "media" %}
-							<figure id="{{ slug }}" class="has-placeholder{% if file %} theme-{% stats media, 'theme', 'top left' %}{% endif %}" aria-label="{{ post.data.type | capitalize }}{% if post.data.location or post.data.title %}, {{ post.data.location or post.data.title }}{% endif %}"{% if post.data.description %} data-alt="{{ post.data.description }}"{% endif %} style="aspect-ratio:{% stats media, 'ratio' %}">
+							<figure id="{{ slug }}" class="has-placeholder{% if file %} theme-{% stats media, 'theme', 'top left' %}{% endif %} aspect-ratio" aria-label="{{ post.data.type | capitalize }}{% if post.data.location or post.data.title %}, {{ post.data.location or post.data.title }}{% endif %} aspect-ratio"{% if post.data.description %} data-alt="{{ post.data.description }}"{% endif %} style="--aspect-ratio:{% stats media, 'ratio' %}">
 								{% if post.data.upscale %}
 									{{ upscale(post.data) }}
 								{% elseif post.data.svg == true %}
@@ -149,7 +149,7 @@ eleventyNavigation:
 								{% if post.data.mediaType == "IMAGE" %}
 									<figure id="external-{{ post.data.id }}" class="media-attachment has-placeholder theme-{% stats post.data.mediaUrl, 'theme', 'top left' %}" aria-label="{{ post.data.mediaAlt }}">
 										<a class="expand theme-{% stats post.data.mediaUrl, 'theme', 'top left' %}" href="#external-{{ post.data.id }}-lightbox" role="button" aria-label="Expand image" data-media-expand>
-											{% external post.data.mediaUrl, '', 500, 'lazy' %}
+											{% external post.data.mediaUrl, '', 500 %}
 										</a>
 										{{ indicator() }}
 									</figure>
@@ -162,7 +162,7 @@ eleventyNavigation:
 									{% if media.fullsize or (media.url and (media.type != "gifv")) %}
 										<figure id="external-{{ slug }}" class="media-attachment has-placeholder theme-{% stats image, 'theme', 'top left' %}" aria-label="{{ alt }}">
 											<a class="expand theme-{% stats image, 'theme', 'top left' %}" href="#external-{{ slug }}-lightbox" role="button" aria-label="Expand image" data-media-expand>
-												{% external image, '', 500, 'lazy' %}
+												{% external image, '', 500 %}
 											</a>
 											{{ indicator() }}
 										</figure>

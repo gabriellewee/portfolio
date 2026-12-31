@@ -119,3 +119,7 @@ img {
 		animation-fill-mode: both;
 	}
 }
+
+.aspect-ratio {
+	aspect-ratio: var(--aspect-ratio);
+}

@@ -102,3 +102,8 @@ export const description = (content) => {
 		.map(({ segment }) => segment.trim())
 		.join(" ");
 };
+
+export const byBase = (items, key, value) =>
+  (items || []).filter(item =>
+    [item[key]].flat(Infinity).some(v => String(v ?? "").includes(value))
+  );

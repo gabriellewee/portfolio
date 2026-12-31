@@ -1,0 +1,179 @@
+---
+title: Booklog
+description: Books I've read lately.
+layout: layouts/page.njk
+permalink: "reads/{% if pagination.pageNumber %}{{ pagination.pageNumber + 1 }}/{% endif %}"
+og: false
+scripts: posts
+key: logs
+isotope: true
+hidden: true
+tags: pages
+pagination:
+    data: logs.booklog
+    size: 1
+    alias: chunk
+eleventyNavigation:
+    key: Booklog
+    order: 12
+---
+
+{% from "macros.njk" import author, controls, date, header, indicator %}
+
+<section class="content" aria-label="Books">
+	<div class="posts" data-grid data-scroll>
+		{% if chunk.range %}
+			{% set range = chunk.range %}
+			<div class="post-header" data-grid-item data-post-append{% if pagination.pageNumber == 0 %} data-anim{% endif %}>
+				<h2 class="post-headline" id="books-{{ range.id }}">{{ range.label }}</h2>
+			</div>
+			<article class="post post-booklist" data-grid-item data-post-append{% if pagination.pageNumber == 0 %} data-anim{% endif %}>
+				<table aria-labelledby="{{ range.id }}">
+					<thead>
+						<tr>
+							<th scope="col" class="book-title">Title</th>
+							<th scope="col" class="book-author">Author</th>
+							<th scope="col" class="book-series">Series</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for book in range.books %}
+							<tr{% if book.seriesSpan %} class="group-start"{% endif %}>
+								{% if not book.authorSpan and not book.seriesSpan %}
+									{% set colspan = 3 %}
+								{% else %}
+									{% set colspan = 1 %}
+								{% endif %}
+
+								<th scope="row" class="book-title" colspan="{{ colspan }}"><span>{{ book.title }}</span></th>
+								{% if book.authorSpan %}<td rowspan="{{ book.authorSpan }}" class="book-author">{{ book.author }}</td>{% endif %}
+								{% if book.seriesSpan %}<td rowspan="{{ book.seriesSpan }}" class="book-series">{{ book.series }}</td>{% endif %}
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</article>
+		{% else %}
+			{% set books = chunk.books %}
+			{% for year, yearBooks in books | groupby("year") | dictsort | reverse %}
+				{% set previousChunk = logs.booklog[pagination.pageNumber - 1] %}
+				{% set previousYear = (previousChunk.books | last).year if previousChunk and previousChunk.books %}
+				<div class="post-header" data-grid-item{% if previousYear != yearBooks[0].year %} data-post-append{% endif %}{% if pagination.pageNumber == 0 %} data-anim{% endif %}>
+					<h2 class="post-headline" id="books-{{ year }}">{{ year }}</h2>
+				</div>
+				{% for book in yearBooks %}
+					{% set authors = (book.Author or []) | join(", ") %}
+					{% set slug %}{{ book.Date | iso | date('string')}}-{{ book.title | slugify }}{% endset %}
+					<article class="post post-media post-book" data-grid-item data-post-append{% if pagination.pageNumber == 0 %} data-anim{% endif %} data-orientation="portrait">
+						<div class="post-inner">
+							<header class="post-header">
+								<time class="no-css" datetime="{{ src.Date | iso | date('string') }}" title="{{ book.Date | iso | date('readable') }}" data-time="{{ book.Date | iso }}">{{ book.Date | iso | date('readable') }}</time>
+							</header>
+							<div class="post-content">
+								<figure id="{{ slug }}" class="has-placeholder theme-{% stats book.image, 'theme', 'top left' %} aspect-ratio" aria-label="{{book.title}} by {{authors}}" style="--aspect-ratio:{% stats book.image, 'ratio' %};--highlight: {% stats book.image, 'average' %}">
+									{% external book.image, book.title ~ " by " ~ authors, 500 %}
+									{{ indicator() }}
+									<figcaption class="media-data" data-focus-container>
+										<details id="{{ slug }}-info" class="media-container" name="media-container" data-media-container>
+											<summary class="media-summary" data-focus>
+												<span class="media-view-hover"><span class="button">
+													<span aria-label="Information about this book">View info</span>
+												</span></span>
+												<span class="media-view-touch" hidden></span>
+												<span class="media-close media-icon" hidden></span>
+											</summary>
+											<div class="media-data-overlay">
+												<div class="media-data-wrapper">
+													<time class="time-default" datetime="{{ src.Date | iso | date('string') }}" title="{{ book.Date | iso | date('readable') }}" data-time="{{ book.Date | iso }}">{{ book.Date | iso | date('readable') }}</time>
+													<div class="media-thumbnail">
+														<a class="media-expand expand" href="#{{ slug }}-lightbox" role="button" aria-label="Expand image" hidden data-media-expand>
+															<span class="no-image" hidden><span>Expand</span></span>
+															<span class="has-image theme-{% stats book.image, 'theme', 'top left' %}" aria-hidden="true">
+																{% external book.image, book.title ~ " by " ~ authors, 200 %}
+															</span>
+														</a>
+													</div>
+													<div class="media-links">
+														<a class="media-link external link-external" href="{{ book.Link | url }}" aria-label="View book" data-media-external><span><span>View book</span></span></a>
+													</div>
+													<dl class="media-meta">
+														<div class="meta-title">
+															<dt>Title</dt>
+															<dd>{{ book.title }}</dd>
+														</div>
+														{% if book.Series %}
+															<div class="meta-series">
+																<dt>Series</dt>
+																<dd>{{ book.Series }}</dd>
+															</div>
+														{% endif %}
+														<div class="meta-author">
+															<dt>Author</dt>
+															<dd>{{ authors }}</dd>
+														</div>
+														<div class="meta-status">
+															<dt>Status</dt>
+															<dd><span class="status status-{{ book.Status | slugify }}">{{ book.Status }}</span></dd>
+														</div>
+													</dl>
+												</div>
+											</div>
+										</details>
+									</figcaption>
+								</figure>
+							</div>
+						</div>
+						<hr class="no-css"/>
+					</article>
+				{% endfor %}
+			{% endfor %}
+		{% endif %}
+	</div>
+	<nav class="pagination main-pagination" aria-label="Pagination">
+		{% if pagination.href.next != null %}
+			<div class="load">
+				<div class="page-load-status" hidden>
+					<p class="infinite-scroll-request">
+						<span><span>Loading</span>{{ indicator() }}</span>
+					</p>
+					<p class="infinite-scroll-last">
+						<span>You‘ve reached the end.</span>
+					</p>
+					<p class="infinite-scroll-error">
+						<span>Oops! Please refresh and try again.</span>
+					</p>
+				</div>
+				<button class="button" data-load hidden><span>Load more</span></button>
+			</div>
+		{% endif %}
+		{% if pagination.href.previous and pagination.pageNumber != 0 %}
+			<a class="newer button button-reverse" href="{{ pagination.href.previous }}"><span><span class="no-css">← </span>Newer</span></a>
+		{% endif %}
+		{% if pagination.href.next %}
+			<a class="older button" href="{{ pagination.href.next }}" data-load-path><span>Older</span><span class="no-css"> →</span></a>
+		{% endif %}
+	</nav>
+	<hr class="no-css"/>
+</section>
+
+{{ author(site) }}
+
+<div class="lightbox-group" data-lightbox-container hidden>
+	{% if chunk.books %}
+		{% for year, yearBooks in chunk.books | groupby("year") | dictsort | reverse %}
+			{% for book in yearBooks %}
+				{% set slug %}{{ book.Date | iso | date('string')}}-{{ book.title | slugify }}{% endset %}
+				<a class="lightbox" id="{{ slug }}-lightbox" role="button" aria-label="Close image" href="#{{ slug }}" tabindex="-1" data-lightbox data-lightbox-append></a>
+				<dialog class="lightbox-content image" aria-label="Image preview" autofocus data-lightbox-append>
+					<figure>
+						{% external book.image, book.title ~ " by " ~ authors %}
+					</figure>
+					{{ controls() }}
+				</dialog>
+			{% endfor %}
+		{% endfor %}
+	{% else %}
+		<span data-lightbox-append hidden></span>
+	{% endif %}
+</div>
+

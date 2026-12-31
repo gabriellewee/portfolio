@@ -4,12 +4,16 @@
 @use 'partials/components/time';
 
 .posts {
+	margin-top: calc(var(--p)*2);
+}
+
+[data-grid], [data-subgrid] {
 	display: grid;
 	grid-gap: calc(var(--p)*2);
-	margin-top: calc(var(--p)*2);
 	grid-template-columns: repeat(12, 1fr);
 	position: relative;
 	list-style: none;
+
 	@media (scripting: enabled) {
 		grid-template-columns: 1fr;
 	}
@@ -30,21 +34,30 @@
 	}
 }
 
-.post {
+.post, [data-grid-item], [data-subgrid-item] {
 	--width: 100%;
 	--max-width: var(--width);
 	--min-width: initial;
-	--background-post: color-mix(
-		var(--background-body) 10%,
-		var(--color-secondary) 90%
-	);
 
 	position: relative;
 	width: var(--width);
 	max-width: var(--max-width);
 	min-width: var(--min-width);
-	font-size: 1.125rem;
+}
+.post, [data-grid-item] {
 	grid-column-end: span 12;
+}
+[data-subgrid-item] {
+	grid-column-end: span 6;
+}
+
+.post {
+	--background-post: color-mix(
+		var(--background-body) 10%,
+		var(--color-secondary) 90%
+	);
+
+	font-size: 1.125rem;
 
 	@include contrast {
 		--background-outline: light-dark(

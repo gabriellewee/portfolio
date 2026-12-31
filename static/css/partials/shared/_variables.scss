@@ -6,7 +6,7 @@ $p: 12px;
 
 :root{
 	--p:#{$p};
-	--width:70rem;
+	--width:#{$content-width};
 
 	--font-mono:"Dank Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
 	--font-default:"Mona Sans",system-ui,BlinkMacSystemFont,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;

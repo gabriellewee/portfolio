@@ -144,6 +144,7 @@ export const stats = async (src, type, value, preloaded) => {
 	let metadata = preloaded?.metadata ?? null;
 
 	if ((needsMetadata || needsTheme || needsAverage) && !sharpImage) {
+		if (!src) return "";
 		const image = src.startsWith("https://") ? await fetchImageBuffer(src) : src;
 		sharpImage = Sharp(image);
 	}
@@ -229,6 +230,7 @@ export const stats = async (src, type, value, preloaded) => {
 export const external = async (src, alt = "", width, loading = "lazy") => {
 	try {
 		const file = findExtension(src);
+		if (!src) return "";
 		const image = src.startsWith("https://") ? await fetchImageBuffer(src) : src;
 		alt = alt.replace(/ :(.*?):$/g, "");
 
