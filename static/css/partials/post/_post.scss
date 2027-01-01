@@ -208,12 +208,12 @@ figure .indicator {
 		height: 100%;
 		padding: var(--placeholder-padding, calc(var(--p)*2));
 		font-family: var(--font-serif-display);
-		font-size: 3rem;
+		font-size: clamp(2rem, 4vw, 3rem);
 		@include font-settings(500, 75%);
 		@include mask-overflow;
 	}
 	&:has(.indicator) {
-		--placeholder-padding: calc(var(--p)*4) calc(var(--p)*2) calc(var(--p)*2);
+		--placeholder-padding: calc(clamp(3rem, 5vw, 4rem) - (var(--p)/2)) calc(var(--p)*2) calc(var(--p)*2);
 	}
 	&:not([data-alt])::after {
 		content: attr(aria-label);
@@ -225,15 +225,18 @@ figure .indicator {
 	.indicator {
 		display: block;
 		position: absolute;
-		top: calc(var(--p)*-2);
-		left: 0;
-		padding: 0 calc(var(--p)*2) calc(var(--p)*2);
-		font-size: 4rem;
+		top: 0;
+		left: calc(var(--p)*2);
+		vertical-align: bottom;
+		font-size: clamp(3rem, 5vw, 4rem);
+		line-height: 1;
 		@include font-settings(800, var(--font-width-120));
 	}
 
 	&::after, .indicator {
 		color: white;
+	}
+	&::after {
 		line-height: 1.1;
 	}
 
