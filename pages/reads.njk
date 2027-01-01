@@ -93,13 +93,12 @@ eleventyNavigation:
 															</span>
 														</a>
 													</div>
-													<div class="media-links">
-														<a class="media-link external link-external" href="{{ book.Link | url }}" aria-label="View book" data-media-external><span><span>View book</span></span></a>
-													</div>
 													<dl class="media-meta">
 														<div class="meta-title">
 															<dt>Title</dt>
-															<dd>{{ book.title }}</dd>
+															<dd>
+																<a href="{{ book.Link | url }}" data-media-external><span>{{ book.title }}</span></a>
+															</dd>
 														</div>
 														{% if book.Series %}
 															<div class="meta-series">
