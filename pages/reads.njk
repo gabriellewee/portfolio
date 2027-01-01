@@ -1,6 +1,6 @@
 ---
 title: Booklog
-description: Books I've read lately.
+description: I like to read (a lot).
 layout: layouts/page.njk
 permalink: "reads/{% if pagination.pageNumber %}{{ pagination.pageNumber + 1 }}/{% endif %}"
 og: false
@@ -67,7 +67,7 @@ eleventyNavigation:
 					<article class="post post-media post-book" data-grid-item data-post-append{% if pagination.pageNumber == 0 %} data-anim{% endif %} data-orientation="portrait">
 						<div class="post-inner">
 							<header class="post-header">
-								<time class="no-css" datetime="{{ src.Date | iso | date('string') }}" title="{{ book.Date | iso | date('readable') }}" data-time="{{ book.Date | iso }}">{{ book.Date | iso | date('readable') }}</time>
+								<time class="no-css" datetime="{{ book.Date | iso | date('string') }}" title="{{ book.Date | iso | date('readable') }}" data-time="{{ book.Date | iso }}">{{ book.Date | iso | date('readable') }}</time>
 							</header>
 							<div class="post-content">
 								<figure id="{{ slug }}" class="has-placeholder theme-{% stats book.image, 'theme', 'top left' %} aspect-ratio" aria-label="{{book.title}} by {{authors}}" style="--aspect-ratio:{% stats book.image, 'ratio' %};--highlight: {% stats book.image, 'average' %}">
