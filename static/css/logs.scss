@@ -28,24 +28,6 @@
 }
 
 .post-book, .post-game {
-	@include viewport($iphone-max) {
-		& {
-			grid-column-end: span 6;
-		}
-		.posts[data-grid="true"] & {
-			--width: calc(50% - var(--p));
-		}
-	}
-
-	@include viewport(medium) {
-		.posts:not([data-grid="true"]) & {
-			grid-column-end: span 4;
-		}
-		.posts[data-grid="true"] & {
-			--width: calc((100% - (var(--p)*4)) / 3);
-		}
-	}
-
 	.media-view-hover {
 		@include container(metadata, $iphone-max, 196px, max) {
 			display: flex;
@@ -82,6 +64,24 @@
 }
 
 .post-game {
+	@include viewport($medium) {
+		& {
+			grid-column-end: span 6;
+		}
+		.posts[data-grid="true"] & {
+			--width: calc(50% - var(--p));
+		}
+	}
+
+	@include viewport($large) {
+		.posts:not([data-grid="true"]) & {
+			grid-column-end: span 4;
+		}
+		.posts[data-grid="true"] & {
+			--width: calc((100% - (var(--p)*4)) / 3);
+		}
+	}
+
 	.meta-title a {
 		color: white;
 
@@ -106,6 +106,24 @@
 }
 
 .post-book {
+	@include viewport($iphone-max) {
+		& {
+			grid-column-end: span 6;
+		}
+		.posts[data-grid="true"] & {
+			--width: calc(50% - var(--p));
+		}
+	}
+
+	@include viewport($medium) {
+		.posts:not([data-grid="true"]) & {
+			grid-column-end: span 4;
+		}
+		.posts[data-grid="true"] & {
+			--width: calc((100% - (var(--p)*4)) / 3);
+		}
+	}
+
 	.time-default {
 		@include container(metadata, $iphone-max, 234px, max) {
 			padding: calc(var(--p)/3*2) var(--p);
