@@ -77,8 +77,7 @@ $p: 12px;
 		medium: #51A653,
 		medium-dark: #3C863D,
 		apple-podcasts: #852dc4,
-		spotify: #1BD760,
-		notion: #0083FA
+		spotify: #1BD760
 	);
 	@each $name, $color in $colors {
 		--color-#{"" + $name}:hsl(#{hexToHSL($color)});

@@ -688,7 +688,7 @@ figure .indicator {
 	}
 }
 
-$platforms: notion, medium, bluesky, threads, mastodon;
+$platforms: medium, bluesky, threads, mastodon;
 
 @each $platform in $platforms {
 	.button-#{$platform} {
