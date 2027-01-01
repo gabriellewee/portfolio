@@ -21,9 +21,7 @@ $tones: pink, blue, yellow;
 		right: unset;
 	}
 	&:focus-within,
-	&:has(.popup-button:hover),
-	&:has(.popup-button:focus),
-	&:has(.popup-button:active),
+	&:has(.popup-button:is(:hover, :active)),
 	&:has(.popup-window:popover-open) {
 		--opacity: 1;
 		--z-index: unset;

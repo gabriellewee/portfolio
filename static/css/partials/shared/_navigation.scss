@@ -39,6 +39,17 @@ header.top {
 	}
 }
 
+header.top:has(
+	.preferences-popup:focus-within,
+	.preferences-popup .popup-button:is(:hover, :active),
+	.preferences-popup .popup-window:popover-open
+) {
+	.avatar-link .text.message.show {
+		--opacity: 0;
+		--translate: 100%;
+	}
+}
+
 .bottom {
 	margin-top: calc(var(--p)*2);
 	padding-bottom: calc(var(--p)*2 + env(safe-area-inset-bottom));

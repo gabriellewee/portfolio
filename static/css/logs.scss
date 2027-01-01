@@ -3,8 +3,11 @@
 @use 'partials/post/media';
 @use 'partials/components/thumbnail';
 
-[data-grid-type="masonry"] > [data-grid-item] {
-	margin-block-end: calc(var(--p)*2);
+[data-grid-type="masonry"] {
+	grid-gap: unset;
+	> [data-grid-item] {
+		margin-block-end: calc(var(--p)*2);
+	}
 }
 
 .post-header {
