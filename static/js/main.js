@@ -39,12 +39,15 @@ const motionOK = window.matchMedia("(prefers-reduced-motion: no-preference)").ma
 // Isotope layout
 const layout = (grid, attr, item) => {
 	grid.setAttribute(attr, "true");
+	const mode = grid.dataset.gridType === "masonry" ? "masonry" : "packery";
+	const options = { gutter: 24 };
+	if (mode === "masonry") options.columnWidth = `[${item}]:not(.post-header)`;
 
 	return new Isotope(grid, {
 		percentPosition: true,
-		layoutMode: "packery",
+		layoutMode: mode,
 		itemSelector: `[${item}]`,
-		packery: { gutter: 24 },
+		[mode]: options,
 		...((motionClass || !motionOK) && {
 			hiddenStyle: { opacity: 0 },
 			visibleStyle: { opacity: 1 }
@@ -100,56 +103,31 @@ if (container) {
 		// Infinite scroll
 		const scrollContainer = document.querySelector("[data-scroll]");
 		const lightboxContainer = document.querySelector("[data-lightbox-container]");
-		if (scrollContainer && lightboxContainer) {
-			waitForGlobals(["InfiniteScroll", "Isotope"], (InfiniteScroll, Isotope) => {
+		if (scrollContainer) {
+			waitForGlobals(["InfiniteScroll", "Isotope"], (InfiniteScroll) => {
+				const options = { button: '[data-load]', path: '[data-load-path]', scrollThreshold: false };
 				const scroll = new InfiniteScroll(scrollContainer, {
-					button: '[data-load]',
-					path: '[data-load-path]',
+					...options,
 					append: '[data-post-append]',
-					scrollThreshold: false,
 					outlayer: window.iso,
 					status: '.page-load-status'
 				});
 
-				const lightboxScroll = new InfiniteScroll(lightboxContainer, {
-					button: '[data-load]',
-					path: '[data-load-path]',
-					append: '[data-lightbox-append]',
-					scrollThreshold: false,
-					history: false
-				});
-
-				const syncedScroll = (() => {
-					let postsReady = false;
-					let lightboxesReady = false;
+				if (lightboxContainer) {
+					const lightboxScroll = new InfiniteScroll(lightboxContainer, { ...options, append: '[data-lightbox-append]', history: false });
+					const ready = new Set();
 					const callbacks = [];
-
-					const fireIfReady = () => {
-						if (postsReady && lightboxesReady) {
-							postsReady = false;
-							lightboxesReady = false;
-							callbacks.forEach((cb) => cb());
-						}
+					const markReady = (source) => {
+						ready.add(source);
+						if (ready.size < 2) return;
+						ready.clear();
+						callbacks.forEach((cb) => cb());
 					};
 
-					scroll.on("append", () => {
-						postsReady = true;
-						fireIfReady();
-					});
-
-					lightboxScroll.on("append", () => {
-						lightboxesReady = true;
-						fireIfReady();
-					});
-
-					return {
-						on: (event, cb) => {
-							if (event === "append") callbacks.push(cb);
-						}
-					};
-				})();
-
-				lightbox({ scroll: syncedScroll });
+					scroll.on("append", () => markReady(scroll));
+					lightboxScroll.on("append", () => markReady(lightboxScroll));
+					lightbox({ scroll: { on: (event, cb) => event === "append" && callbacks.push(cb) } });
+				}
 
 				scroll.on("append", () => {
 					durationFormat();

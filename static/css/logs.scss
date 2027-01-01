@@ -3,6 +3,10 @@
 @use 'partials/post/media';
 @use 'partials/components/thumbnail';
 
+[data-grid-type="masonry"] > [data-grid-item] {
+	margin-block-end: calc(var(--p)*2);
+}
+
 .post-header {
 	margin-top: calc(var(--p)*4);
 	width: 100%;
@@ -19,6 +23,113 @@
 		@include viewport($iphone-max, max) {
 			padding-left: calc((var(--p)*2) + env(safe-area-inset-left));
 			padding-right: calc((var(--p)*2) + env(safe-area-inset-right));
+		}
+	}
+}
+
+.post-book, .post-game {
+	@include viewport($iphone-max) {
+		& {
+			grid-column-end: span 6;
+		}
+		.posts[data-grid="true"] & {
+			--width: calc(50% - var(--p));
+		}
+	}
+
+	@include viewport(medium) {
+		.posts:not([data-grid="true"]) & {
+			grid-column-end: span 4;
+		}
+		.posts[data-grid="true"] & {
+			--width: calc((100% - (var(--p)*4)) / 3);
+		}
+	}
+
+	.media-view-hover {
+		@include container(metadata, $iphone-max, 196px, max) {
+			display: flex;
+			justify-content: center;
+		}
+		.button {
+			@include container(metadata, $iphone-max, 196px, max) {
+				right: unset;
+			}
+		}
+	}
+
+	.meta-status {
+		margin-top: var(--p);
+	}
+
+	.media-link.link-external::before {
+		background: url("/static/images/svg/icons/external.svg") no-repeat center / 23px;
+		width: 23px;
+		margin-right: calc(var(--p)*.75);
+	}
+
+	.media-meta {
+		@include container(metadata, $iphone-max, 234px, max) {
+			margin-top: var(--p);
+			font-size: 0.75rem;
+		}
+		.meta-title {
+			@include container(metadata, $iphone-max, 234px, max) {
+				font-size: 1.5rem;
+			}
+		}
+	}
+}
+
+.post-game {
+	.meta-title a {
+		color: white;
+
+		&:focus-visible {
+			@include focus-shadow(hsl(from var(--color-primary) h s l / 0.75));
+		}
+
+		&::after {
+			content: "↗"/"";
+			vertical-align: baseline;
+			margin-left: calc(var(--p)/2);
+			font-family: var(--font-default);
+			font-size: 1.5rem;
+		}
+
+		span {
+			text-decoration: underline;
+			text-underline-offset: 3px;
+			text-decoration-thickness: 1px;
+		}
+	}
+}
+
+.post-book {
+	.time-default {
+		@include container(metadata, $iphone-max, 234px, max) {
+			padding: calc(var(--p)/3*2) var(--p);
+			font-size: 0.75rem;
+			@include clip-path-edges(2px);
+		}
+	}
+
+	.media-thumbnail, .media-links {
+		@include container(metadata, $iphone-max, 234px, max) {
+			margin-top: calc(var(--p)/2);
+			font-size: 0.75rem;
+		}
+	}
+
+	.media-thumbnail {
+		@include container(metadata, $iphone-max, 234px, max) {
+			margin-top: calc(var(--p)*0.75);
+		}
+	}
+
+	.media-links {
+		@include container(metadata, $iphone-max, 234px, max) {
+			margin-top: calc(var(--p)/2);
 		}
 	}
 }
@@ -84,87 +195,6 @@
 	}
 }
 
-.post-book {
-	@include viewport($iphone-max) {
-		& {
-			grid-column-end: span 6;
-		}
-		.posts[data-grid="true"] & {
-			--width: calc(50% - var(--p));
-		}
-	}
-
-	@include viewport(medium) {
-		.posts:not([data-grid="true"]) & {
-			grid-column-end: span 4;
-		}
-		.posts[data-grid="true"] & {
-			--width: calc((100% - (var(--p)*4)) / 3);
-		}
-	}
-
-	.time-default {
-		@include container(metadata, $iphone-max, 234px, max) {
-			padding: calc(var(--p)/3*2) var(--p);
-			font-size: 0.75rem;
-			@include clip-path-edges(2px);
-		}
-	}
-
-	.media-view-hover {
-		@include container(metadata, $iphone-max, 196px, max) {
-			display: flex;
-			justify-content: center;
-		}
-		.button {
-			@include container(metadata, $iphone-max, 196px, max) {
-				right: unset;
-			}
-		}
-	}
-
-	.meta-status {
-		margin-top: var(--p);
-	}
-
-	.media-thumbnail, .media-links {
-		@include container(metadata, $iphone-max, 234px, max) {
-			margin-top: calc(var(--p)/2);
-			font-size: 0.75rem;
-		}
-	}
-
-	.media-thumbnail {
-		@include container(metadata, $iphone-max, 234px, max) {
-			margin-top: calc(var(--p)*0.75);
-		}
-	}
-
-	.media-links {
-		@include container(metadata, $iphone-max, 234px, max) {
-			margin-top: calc(var(--p)/2);
-		}
-	}
-
-	.media-link.link-external::before {
-		background: url("/static/images/svg/icons/external.svg") no-repeat center / 23px;
-		width: 23px;
-		margin-right: calc(var(--p)*.75);
-	}
-
-	.media-meta {
-		@include container(metadata, $iphone-max, 234px, max) {
-			margin-top: var(--p);
-			font-size: 0.75rem;
-		}
-		.meta-title {
-			@include container(metadata, $iphone-max, 234px, max) {
-				font-size: 1.5rem;
-			}
-		}
-	}
-}
-
 .status {
 	display: flex;
 	align-items: center;
@@ -185,7 +215,7 @@
 		border-radius: 14px;
 	}
 
-	&.status-completed {
+	&.status-completed, &.status-played {
 		background-color: color-mix(var(--color-dark-grey), #71ffaf 40%);
 		color: #e8f1ec;
 
@@ -203,7 +233,7 @@
 		}
 	}
 
-	&.status-in-progress {
+	&.status-in-progress, &.status-started {
 		background-color: color-mix(var(--color-dark-grey), #51a6ff 40%);
 		color: #e5f2fc;
 

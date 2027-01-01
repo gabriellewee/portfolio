@@ -15,13 +15,13 @@ pagination:
     alias: chunk
 eleventyNavigation:
     key: Booklog
-    order: 12
+    order: 11
 ---
 
 {% from "macros.njk" import author, controls, date, header, indicator %}
 
 <section class="content" aria-label="Books">
-	<div class="posts" data-grid data-scroll data-query="(min-width: 440px)">
+	<div class="posts" data-grid data-scroll data-query="(min-width: 440px)" data-grid-type="masonry">
 		{% if chunk.range %}
 			{% set range = chunk.range %}
 			<div class="post-header" data-grid-item data-post-append{% if pagination.pageNumber == 0 %} data-anim{% endif %}>
@@ -70,7 +70,7 @@ eleventyNavigation:
 								<time class="no-css" datetime="{{ book.Date | iso | date('string') }}" title="{{ book.Date | iso | date('readable') }}" data-time="{{ book.Date | iso }}">{{ book.Date | iso | date('readable') }}</time>
 							</header>
 							<div class="post-content">
-								<figure id="{{ slug }}" class="has-placeholder theme-{% stats book.image, 'theme', 'top left' %} aspect-ratio" aria-label="{{book.title}} by {{authors}}" style="--aspect-ratio:{% stats book.image, 'ratio' %};--highlight: {% stats book.image, 'average' %}">
+								<figure id="{{ slug }}" class="has-placeholder theme-{% stats book.image, 'theme', 'top left' %} aspect-ratio" aria-label="{{ book.title }} by {{ authors }}" style="--aspect-ratio:{% stats book.image, 'ratio' %};--highlight: {% stats book.image, 'average' %}">
 									{% external book.image, book.title ~ " by " ~ authors, 500 %}
 									{{ indicator() }}
 									<figcaption class="media-data" data-focus-container>

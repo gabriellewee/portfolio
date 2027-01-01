@@ -1,0 +1,116 @@
+---
+title: Gamelog
+description: List of all the games I’ve ever played, ever.
+layout: layouts/page.njk
+permalink: "games/{% if pagination.pageNumber %}{{ pagination.pageNumber + 1 }}/{% endif %}"
+og: false
+scripts: posts
+key: logs
+lightbox: false
+isotope: true
+hidden: true
+tags: pages
+pagination:
+    data: logs.gamelog
+    size: 1
+    alias: chunk
+eleventyNavigation:
+    key: Gamelog
+    order: 12
+---
+
+{% from "macros.njk" import author, controls, date, header, indicator %}
+
+<section class="content" aria-label="Games">
+	<div class="posts" data-grid data-scroll data-query="(min-width: 440px)" data-grid-type="masonry">
+		{% set previousChunk = logs.gamelog[pagination.pageNumber - 1] %}
+		{% set previousYear = (previousChunk.games | last).Acquired if previousChunk and previousChunk.games %}
+		{% for year, yearGames in chunk.games | groupby("Acquired") | dictsort | reverse %}
+			{% set previousChunk = logs.gamelog[pagination.pageNumber - 1] %}
+			{% set previousYear = (previousChunk.games | last).Acquired if previousChunk and previousChunk.games %}
+			<div class="post-header" data-grid-item{% if previousYear != yearGames[0].Acquired %} data-post-append{% endif %}{% if pagination.pageNumber == 0 %} data-anim{% endif %}>
+				<h2 class="post-headline" id="games-{{ year }}">{{ year }}</h2>
+			</div>
+			{% for game in yearGames %}
+				{% set slug %}{{ game.Acquired }}-{{ game.title | slugify }}{% endset %}
+				<article class="post post-media post-game" data-grid-item data-post-append{% if pagination.pageNumber == 0 %} data-anim{% endif %} data-orientation="portrait">
+					<div class="post-inner">
+						<div class="post-content">
+							<figure id="{{ slug }}" class="has-placeholder theme-{% stats game.image, 'theme', 'top left' %} aspect-ratio" aria-label="{{ game.title }}" style="--aspect-ratio:{% stats game.image, 'ratio' %};--highlight: {% stats game.image, 'average' %}">
+								{% external game.image, game.title, 500 %}
+								{{ indicator() }}
+								<figcaption class="media-data" data-focus-container>
+									<details id="{{ slug }}-info" class="media-container" name="media-container" data-media-container>
+										<summary class="media-summary" data-focus>
+											<span class="media-view-hover"><span class="button">
+												<span aria-label="Information about this game">View info</span>
+											</span></span>
+											<span class="media-view-touch" hidden></span>
+											<span class="media-close media-icon" hidden></span>
+										</summary>
+										<div class="media-data-overlay">
+											<div class="media-data-wrapper">
+												<dl class="media-meta">
+													<div class="meta-title">
+														<dt>Title</dt>
+														<dd>
+															<a href="{{ game.Link | url }}" data-media-external><span>{{ game.title }}</span></a>
+														</dd>
+													</div>
+													{% set series = [game["Series/Franchise"]] | join %}
+													{% if series and (series | lower) not in (game.title | lower) %}
+														<div class="meta-series">
+															<dt>Series</dt>
+															<dd>{{ game["Series/Franchise"] }}</dd>
+														</div>
+													{% endif %}
+													<div class="meta-developer">
+														<dt>Developer</dt>
+														<dd>{{ game["Developer/Publisher"][0] }}</dd>
+													</div>
+													<div class="meta-status">
+														<dt>Status</dt>
+														<dd><span class="status status-{{ game.Status | slugify }}">{{ game.Status }}</span></dd>
+													</div>
+												</dl>
+											</div>
+										</div>
+									</details>
+								</figcaption>
+							</figure>
+						</div>
+					</div>
+					<hr class="no-css"/>
+				</article>
+			{% endfor %}
+		{% endfor %}
+	</div>
+	<nav class="pagination main-pagination" aria-label="Pagination">
+		{% if pagination.href.next != null %}
+			<div class="load">
+				<div class="page-load-status" hidden>
+					<p class="infinite-scroll-request">
+						<span><span>Loading</span>{{ indicator() }}</span>
+					</p>
+					<p class="infinite-scroll-last">
+						<span>You‘ve reached the end.</span>
+					</p>
+					<p class="infinite-scroll-error">
+						<span>Oops! Please refresh and try again.</span>
+					</p>
+				</div>
+				<button class="button" data-load hidden><span>Load more</span></button>
+			</div>
+		{% endif %}
+		{% if pagination.href.previous and pagination.pageNumber != 0 %}
+			<a class="newer button button-reverse" href="{{ pagination.href.previous }}"><span><span class="no-css">← </span>Newer</span></a>
+		{% endif %}
+		{% if pagination.href.next %}
+			<a class="older button" href="{{ pagination.href.next }}" data-load-path><span>Older</span><span class="no-css"> →</span></a>
+		{% endif %}
+	</nav>
+	<hr class="no-css"/>
+</section>
+
+{{ author(site) }}
+

@@ -229,26 +229,17 @@ export const stats = async (src, type, value, preloaded) => {
 
 export const external = async (src, alt = "", width, loading = "lazy") => {
 	try {
-		const file = findExtension(src);
 		if (!src) return "";
+		const file = findExtension(src);
 		const image = src.startsWith("https://") ? await fetchImageBuffer(src) : src;
 		alt = alt.replace(/ :(.*?):$/g, "");
 
-		let newWidths;
-		let preloaded;
-		if (!width) {
-			const sharpImage = Sharp(image);
-			const metadata = await sharpImage.metadata();
-
-			width = Math.min(metadata.width, 2144);
-			newWidths = [Math.round(width / 2), width];
-
-			preloaded = { sharp: sharpImage, metadata };
-		} else {
-			newWidths = width > 1000
-				? [Math.round(width / 2), width]
-				: [width, width * 2];
-		}
+		const sharpImage = Sharp(image);
+		const metadata = await sharpImage.metadata();
+		const preloaded = width ? undefined : { sharp: sharpImage, metadata };
+		width ||= Math.min(metadata.width, 2144);
+		const targets = !preloaded && width <= 1000 ? [width, width * 2] : [Math.round(width / 2), width];
+		const newWidths = [...new Set(targets.map(w => Math.min(w, metadata.width)))];
 
 		const stat = await cachedImage(src, image, {
 			widths: newWidths,
@@ -258,20 +249,20 @@ export const external = async (src, alt = "", width, loading = "lazy") => {
 		});
 
 		const average = await stats(src, "average", undefined, preloaded);
-
-		const main = stat["webp"];
+		const srcset = images => images.map(img => `${img.url} ${+(img.width / images[0].width).toFixed(2)}x`).join(", ");
+		const main = stat.webp;
 		const fallback = stat[file];
 
 		return `
 			<picture style="--background: ${average}">
-				<source type="image/webp" srcset="${main[0].url}, ${main[1].url} 2x">
-				<img  
-					loading="${loading}" 
-					decoding="async" 
+				<source type="image/webp" srcset="${srcset(main)}">
+				<img
+					loading="${loading}"
+					decoding="async"
 					alt="${alt}"
-					src="${main[0].url}" 
-					srcset="${fallback[0].url}, ${fallback[1].url} 2x" 
-					width="${main[0].width}" 
+					src="${fallback[0].url}"
+					srcset="${srcset(fallback)}"
+					width="${main[0].width}"
 					height="${main[0].height}">
 			</picture>
 		`.trim();
