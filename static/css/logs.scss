@@ -1,7 +1,7 @@
 @use 'partials/shared/utilities' as *;
 @use 'partials/post/post';
 @use 'partials/post/media';
-@use 'partials/components/thumbnail';
+@use 'partials/components/status';
 
 [data-grid-type="masonry"] {
 	grid-gap: unset;
@@ -43,6 +43,15 @@
 		}
 	}
 
+
+	.media-container {
+		&:is([open], :open) {
+			.media-data-overlay {
+				@include blur(10px, var(--color-dark-grey), .45, .9, var(--overlay-background-opacity, .8));
+			}
+		}
+	}
+
 	.meta-status {
 		margin-top: var(--p);
 	}
@@ -66,6 +75,8 @@
 			}
 			a {
 				--color: oklch(from var(--highlight) max(l, 0.9) calc(c * 1.3) h);
+				display: block;
+				max-width: calc(100% - var(--p));
 				transition: color 250ms ease-out;
 				color: var(--color);
 
@@ -223,71 +234,5 @@
 	}
 	.book-author, .book-series {
 		width: 20%;
-	}
-}
-
-.status {
-	display: flex;
-	align-items: center;
-	align-content: center;
-	width: fit-content;
-	padding: 4px 7px 4px 5px;
-	border-radius: 22px;
-	font-family: var(--font-default);
-	font-size: 0.75rem;
-	@include font-settings(600);
-
-	&::before {
-		content: "";
-		display: block;
-		margin-right: 4px;
-		width: 10px;
-		height: 10px;
-		border-radius: 14px;
-	}
-
-	&.status-completed, &.status-played {
-		background-color: color-mix(var(--color-dark-grey), #71ffaf 40%);
-		color: #e8f1ec;
-
-		&::before {
-			background-color: #46a171;
-		}
-	}
-
-	&.status-reread {
-		background-color: color-mix(var(--color-dark-grey), #ffbc35 40%);
-		color: #f9f3dc;
-
-		&::before {
-			background-color: #d8a32f;
-		}
-	}
-
-	&.status-in-progress, &.status-started {
-		background-color: color-mix(var(--color-dark-grey), #51a6ff 40%);
-		color: #e5f2fc;
-
-		&::before {
-			background-color: #2783de;
-		}
-	}
-
-	&.status-dnf {
-		background-color: color-mix(var(--color-dark-grey), #ff7469 40%);
-		color: #fce9e7;
-
-		&::before {
-			border: 2px solid #e56458;
-		}
-	}
-
-	&.status-not-started {
-		background-color: color-mix(var(--color-dark-grey), #fffceb 40%);
-		color: #f0efed;
-
-		&::before {
-			border: 2px solid #8e8b86;
-		}
 	}
 }

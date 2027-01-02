@@ -1,0 +1,80 @@
+@use 'partials/shared/utilities' as *;
+
+.status {
+	display: flex;
+	align-items: center;
+	align-content: center;
+	width: fit-content;
+	padding: 4px 7px 4px 5px;
+	border-radius: 22px;
+	background-color: color-mix(var(--color-dark-grey), var(--background, #fff) var(--background-percent, 40%));
+	color: var(--color, #fff);
+	font-family: var(--font-default);
+	font-size: 0.75rem;
+	box-shadow: 0 0 var(--p) hsl(from var(--color-dark-grey) h s l / 0.2);
+	@include font-settings(600);
+
+	&::before {
+		content: "";
+		display: block;
+		margin-right: 4px;
+		width: 10px;
+		height: 10px;
+		border-radius: 14px;
+	}
+
+	&.status-completed, &.status-played {
+		--background: #71ffaf;
+		--color: #e8f1ec;
+
+		&::before {
+			background-color: #46a171;
+		}
+	}
+
+	&.status-reread {
+		--background: #ffbc35;
+		--color: #f9f3dc;
+
+		&::before {
+			background-color: #d8a32f;
+		}
+	}
+
+	&.status-in-progress, &.status-started {
+		--background: #51a6ff;
+		--color: #e5f2fc;
+
+		&::before {
+			background-color: #2783de;
+		}
+	}
+
+	&.status-dnf {
+		--background: #ff7469 30%;
+		--color: #fce9e7;
+
+		&::before {
+			border: 2px solid #e56458;
+		}
+	}
+
+	&.status-not-started {
+		--background: #fffceb;
+		--color: #f0efed;
+
+		&::before {
+			border: 2px solid #8e8b86;
+		}
+	}
+
+	&.status-100, &.status-completed-plus {
+		--background: #b7004e;
+		--background-percent: 60%;
+		--color: #fae9f1;
+
+		&::before {
+			background-color: #db6999;
+		}
+	}
+}

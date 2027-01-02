@@ -70,7 +70,7 @@ eleventyNavigation:
 													</div>
 													<div class="meta-status">
 														<dt>Status</dt>
-														<dd><span class="status status-{{ game.Status | slugify }}">{{ game.Status }}</span></dd>
+														<dd><span class="status status-{{ game.Status | slugify }}{% if game.Status == 'Completed+' %}-plus{% endif %}">{{ game.Status }}</span></dd>
 													</div>
 												</dl>
 											</div>
